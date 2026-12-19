@@ -28,8 +28,6 @@ const DETAIL_LABELS: Record<CalendarEvent['categoryKey'], string> = {
 const SOURCE_NOTICES: Partial<Record<CalendarEvent['source'], string>> = {
   AUTO_GENERATED:
     '과제 종료일에서 역산해 자동 생성된 일정입니다. 여기서 고쳐도 다음 배치에서 되돌아가므로, 과제 관리에서 종료일이나 리드타임을 바꿔 주세요.',
-  GOOGLE_SYNC:
-    '카드 내역 파일에서 들여온 일정입니다. 여기서 고쳐도 다음 반영에서 되돌아가므로, 엑셀 원본을 고친 뒤 다시 올려 주세요.',
   CARD_IMPORT:
     '카드 내역 파일에서 들여온 일정입니다. 여기서 고쳐도 다음 반영에서 되돌아가므로, 엑셀 원본을 고친 뒤 다시 올려 주세요.',
 }
