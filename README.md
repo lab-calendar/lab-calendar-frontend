@@ -27,7 +27,19 @@ the response, and the screens above hide the entry points accordingly.
 - FullCalendar (dayGrid + interaction) for the month view
 - MSW for the mock API, shared by the browser and the test suite
 
+
 ## Getting Started
+
+**Node 22 is required.** `.nvmrc` pins it, so a version manager picks it up:
+
+```bash
+nvm use      # or: fnm use / volta pin
+```
+
+On Node 23 or newer, seven card-import tests hang with 5-second timeouts. The
+failure messages never mention Node, so it looks like broken code — `npm test`
+prints a warning up front to save you the search. The dev server and the
+production build are fine on newer Node; only the tests are affected.
 
 ```bash
 npm install
