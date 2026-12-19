@@ -33,16 +33,15 @@ export type Member = MemberInput & {
 /**
  * 일정이 어디서 만들어졌는지 (기획서 3.1 자동 생성, 3.2 카드 내역).
  *
- * `GOOGLE_SYNC` 는 구글 API 로 직접 읽어 오던 시절의 값이다. 팀이 엑셀 업로드로
- * 방향을 바꾸면서 `CARD_IMPORT` 가 생겼고(KAN-54 설계 §6.3), 서버가 옮겨 가는
- * 동안에는 둘 다 올 수 있다. 화면에서는 같은 것으로 다룬다 — 어느 쪽이든 사람이
- * 고칠 수 없고, 고치려면 원본을 손봐야 한다.
+ * `CARD_IMPORT` 는 KAN-76 전까지 `GOOGLE_SYNC` 였다. 구글 API 로 직접 읽어 오던
+ * 시절의 이름인데, 지금 이 값이 붙는 길은 엑셀 업로드와 시트 동기화 둘이라 어느
+ * 쪽도 그렇게 읽히지 않는다. 2026-12-19 에 서버가 전환을 마쳤고(V1.1.0.005) 옛
+ * 이름으로 남은 행은 없으므로, 여기서도 받지 않는다 — 목이나 화면이 옛 값을 쓰면
+ * 컴파일에서 걸리는 편이 낫다.
+ *
+ * `MANUAL` 만 사람이 고칠 수 있다. 나머지 둘은 원본을 손봐야 바뀐다.
  */
-export type EventSource =
-  | 'MANUAL'
-  | 'AUTO_GENERATED'
-  | 'GOOGLE_SYNC'
-  | 'CARD_IMPORT'
+export type EventSource = 'MANUAL' | 'AUTO_GENERATED' | 'CARD_IMPORT'
 
 export type CalendarEvent = {
   id: string

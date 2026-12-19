@@ -96,25 +96,22 @@ describe('EventDetailDialog', () => {
     expect(screen.getByText('제출 단계')).toBeInTheDocument()
   })
 
-  it.each(['GOOGLE_SYNC', 'CARD_IMPORT'] as const)(
-    '카드 내역에서 들여온 일정(%s)이면 어디서 고쳐야 하는지 알려준다',
-    (source) => {
-      /*
-       * 서버가 CARD_IMPORT 로 옮겨 가는 동안에는 두 값이 섞여 온다 (KAN-54 설계 §6.3).
-       * 어느 쪽이든 사람이 고칠 수 없고, 고치려면 엑셀 원본을 손봐야 한다.
-       */
-      renderWithRouter(
-        <EventDetailDialog event={event({ source })} onClose={() => {}} />,
-      )
+  it('카드 내역에서 들여온 일정이면 어디서 고쳐야 하는지 알려준다', () => {
+    // 사람이 고칠 수 없다. 고치려면 엑셀 원본을 손봐야 한다.
+    renderWithRouter(
+      <EventDetailDialog
+        event={event({ source: 'CARD_IMPORT' })}
+        onClose={() => {}}
+      />,
+    )
 
-      expect(
-        screen.getByText(/카드 내역 파일에서 들여온 일정입니다/),
-      ).toBeInTheDocument()
-      expect(
-        screen.getByText(/엑셀 원본을 고친 뒤 다시 올려 주세요/),
-      ).toBeInTheDocument()
-    },
-  )
+    expect(
+      screen.getByText(/카드 내역 파일에서 들여온 일정입니다/),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/엑셀 원본을 고친 뒤 다시 올려 주세요/),
+    ).toBeInTheDocument()
+  })
 
   describe('수정 · 삭제', () => {
     it('직접 만든 일정에는 수정과 삭제를 보여준다', () => {
@@ -131,7 +128,7 @@ describe('EventDetailDialog', () => {
       expect(screen.getByRole('button', { name: '삭제' })).toBeInTheDocument()
     })
 
-    it.each(['AUTO_GENERATED', 'GOOGLE_SYNC'] as const)(
+    it.each(['AUTO_GENERATED', 'CARD_IMPORT'] as const)(
       '%s 일정에는 수정·삭제를 노출하지 않는다',
       (source) => {
         renderWithRouter(

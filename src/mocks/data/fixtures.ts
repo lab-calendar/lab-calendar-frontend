@@ -121,8 +121,8 @@ export function seedEvents(today: string): MockEvent[] {
      * 카드 지출은 조회 등급에게 보이면 안 되는 데이터다 (KAN-35). 목에도 넣어 두어야
      * 등급을 바꿔 가며 "정말 빠지는지" 를 눈으로 확인할 수 있다.
      *
-     * 출처는 GOOGLE_SYNC 다. 엑셀 업로드로 들어온 카드 내역도 서버가 이 값으로 적는다
-     * (KAN-58). CARD_IMPORT 로의 전환은 데이터 마이그레이션이 따르는 후속 작업이다.
+     * 출처는 CARD_IMPORT 다. 엑셀 업로드도 시트 동기화도 서버가 이 값으로 적는다
+     * (KAN-58). 2026-12-19 까지는 GOOGLE_SYNC 였다 (KAN-76).
      *
      * 제목은 과제(장부 B열), detail 은 구분 원문(D열)이다 — 엑셀에서 들여온 카드
      * 내역을 서버가 그렇게 내려준다 (KAN-54 설계 §5). 파일에 카드 종류 열은 없고,
@@ -138,7 +138,7 @@ export function seedEvents(today: string): MockEvent[] {
       categoryKey: 'card',
       memo: null,
       participants: ['홍길동', '김철수'],
-      source: 'GOOGLE_SYNC',
+      source: 'CARD_IMPORT',
     },
     {
       id: '5',
@@ -149,7 +149,7 @@ export function seedEvents(today: string): MockEvent[] {
       categoryKey: 'card',
       memo: null,
       participants: ['이영희', '박민수', '김철수'],
-      source: 'GOOGLE_SYNC',
+      source: 'CARD_IMPORT',
     },
     /*
      * 구분이 빈 행 — 실제 장부에서 318건(12%) 이다. 서버가 detail 을 null 로
@@ -165,7 +165,7 @@ export function seedEvents(today: string): MockEvent[] {
       memo: null,
       // 명단에 없는 이름도 섞인다 — 장부의 참석자는 외부 인원을 포함한다
       participants: ['홍길동', '이영희', '박민수', '김철수', '김도연'],
-      source: 'GOOGLE_SYNC',
+      source: 'CARD_IMPORT',
     },
     /* 함께 보라고 올려 둔 개인 일정 (KAN-84) — 조회 등급에서도 보인다 */
     {
