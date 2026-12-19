@@ -56,10 +56,10 @@ describe('urgencyForEvent', () => {
     expect(urgencyForEvent(event({ source: 'MANUAL' }), lookup)).toBe('normal')
   })
 
-  it('구글에서 동기화된 일정도 보지 않는다', () => {
+  it('카드 내역에서 들여온 일정도 보지 않는다', () => {
     const lookup = urgencyLookup([project({ dDay: 1 })])
 
-    expect(urgencyForEvent(event({ source: 'GOOGLE_SYNC' }), lookup)).toBe(
+    expect(urgencyForEvent(event({ source: 'CARD_IMPORT' }), lookup)).toBe(
       'normal',
     )
   })
