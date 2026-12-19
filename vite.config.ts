@@ -23,6 +23,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
+    // 지원 범위 밖 Node 경고를 한 번만 띄운다 (파일마다 띄우면 시끄럽다)
+    globalSetup: ['./src/test/checkNode.ts'],
     // 소스 옆에 *.test.tsx 로 둔다
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     // CSS 는 적용하지 않는다. jsdom 은 뷰포트가 고정이라 미디어 쿼리를 태울 수
