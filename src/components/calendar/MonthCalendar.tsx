@@ -41,7 +41,11 @@ import { emptyNoteFor } from './calendarStatus'
 import { datesFromCalendarRange } from './eventDates'
 import EventChip from './EventChip'
 import EventDetailDialog from './EventDetailDialog'
-import { formatEventHoverText, formatEventLabel } from './eventLabel'
+import {
+  formatEventHoverText,
+  formatEventLabel,
+  formatMoreLinkLabel,
+} from './eventLabel'
 import { urgencyForEvent, urgencyLookup } from './projectUrgency'
 import styles from './MonthCalendar.module.css'
 import HolidayDayNumber from './HolidayDayNumber'
@@ -198,22 +202,29 @@ function MonthCalendar() {
    * 접힌 일정을 여는 "+N개" 도 href 없는 a 라 키보드로 닿지 않는다. 거기서만
    * 열리는 일정이 있으므로, 닿지 못하면 그 일정들은 키보드로 볼 방법이 없다.
    * FullCalendar 는 감싸는 a 의 클릭만 들으므로 키보드도 같은 경로를 태운다.
+   *
+   * 적는 문구는 formatMoreLinkLabel 이 고른다 — 좁은 화면에서는 눈에 보이는 글자만
+   * "+N" 으로 줄고, 읽어 주는 이름은 "N개 더 보기" 로 남는다 (KAN-112).
    */
   const renderMoreLink = useCallback(
-    (arg: MoreLinkContentArg) => (
-      <span
-        role="button"
-        tabIndex={0}
-        onKeyDown={(keyEvent) => {
-          if (keyEvent.key !== 'Enter' && keyEvent.key !== ' ') return
-          keyEvent.preventDefault()
-          keyEvent.currentTarget.closest('a')?.click()
-        }}
-      >
-        {arg.num}개 더 보기
-      </span>
-    ),
-    [],
+    (arg: MoreLinkContentArg) => {
+      const { text, accessibleName } = formatMoreLinkLabel(arg.num, isMobile)
+      return (
+        <span
+          role="button"
+          tabIndex={0}
+          aria-label={accessibleName}
+          onKeyDown={(keyEvent) => {
+            if (keyEvent.key !== 'Enter' && keyEvent.key !== ' ') return
+            keyEvent.preventDefault()
+            keyEvent.currentTarget.closest('a')?.click()
+          }}
+        >
+          {text}
+        </span>
+      )
+    },
+    [isMobile],
   )
 
   /*

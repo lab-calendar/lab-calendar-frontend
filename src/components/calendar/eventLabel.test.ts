@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { CalendarEvent } from '../../types/domain'
-import { formatEventHoverText, formatEventLabel } from './eventLabel'
+import {
+  formatEventHoverText,
+  formatEventLabel,
+  formatMoreLinkLabel,
+} from './eventLabel'
 
 function event(overrides: Partial<CalendarEvent>): CalendarEvent {
   return {
@@ -147,5 +151,28 @@ describe('formatEventHoverText (KAN-61)', () => {
     )
 
     expect(hover).toBe('정기 주간 랩미팅 (홍길동)\n참석 홍길동, 김철수 · 총 2명')
+  })
+})
+
+describe('formatMoreLinkLabel', () => {
+  it('넓은 화면에서는 문구를 다 적는다', () => {
+    expect(formatMoreLinkLabel(3, false).text).toBe('3개 더 보기')
+  })
+
+  it('좁은 화면에서는 "+N" 으로 줄인다 — 날짜 칸이 45px 뿐이라 다 적으면 잘린다', () => {
+    expect(formatMoreLinkLabel(3, true).text).toBe('+3')
+  })
+
+  it('읽어 주는 이름은 좁은 화면에서도 줄이지 않는다', () => {
+    // "+3" 만 들려서는 무엇이 셋 더 있다는 것인지 알 수 없다
+    expect(formatMoreLinkLabel(3, true).accessibleName).toBe('3개 더 보기')
+    expect(formatMoreLinkLabel(3, false).accessibleName).toBe('3개 더 보기')
+  })
+
+  it('두 자리로 늘어도 같은 규칙이다', () => {
+    expect(formatMoreLinkLabel(12, true)).toEqual({
+      text: '+12',
+      accessibleName: '12개 더 보기',
+    })
   })
 })
