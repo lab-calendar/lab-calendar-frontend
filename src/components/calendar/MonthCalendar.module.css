@@ -245,8 +245,33 @@
   border-radius: var(--radius-full);
 }
 
+/*
+ * "+N개 더 보기" 는 손끝으로 누를 수 있어야 한다 (KAN-112).
+ *
+ * 재 보니 375px 에서 40x14px 이었다. WCAG 2.5.8 이 요구하는 24x24 에 세로가 10px
+ * 모자란다. 작은 표적에 주는 간격 예외도 못 받는다 — 바로 위 일정 칩과의 틈이
+ * 2px 뿐이라, 경계상자 중심에 놓은 지름 24px 원이 제 상자 위로 5px 뻗어 그 칩을
+ * 3px 침범한다. 손가락이 미끄러지면 "더 보기" 대신 일정이 열린다는 뜻이다.
+ *
+ * 글자는 그대로 두고 상자만 세운다. 달력 칸은 이미 빽빽해서 글자까지 키우면
+ * 다른 것이 밀린다.
+ *
+ * 적어 둔 inline-flex 는 그대로 쓰이지 않는다 — FullCalendar 가 이 고리에
+ * float:left 를 걸어 두어 브라우저가 flex 로 승격시킨다. 가로폭이 칸을 다 먹지
+ * 않고 글자 너비에 머무는 것은 그 float 의 shrink-to-fit 덕이다. float 를 걷어
+ * 내면 inline-flex 가 그 자리를 대신하므로, 둘 중 어느 쪽이 되어도 폭은 같다.
+ *
+ * min-width 는 N 이 한 자리일 때를 위한 바닥이다. 좁은 화면에서는 글자가 "+1"
+ * 까지 줄어서(MonthCalendar.tsx 의 renderMoreLink) 안쪽 여백만으로는 24px 을
+ * 못 채운다.
+ */
 .calendar :global(.fc .fc-daygrid-more-link) {
-  padding: 1px var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0 var(--space-2);
   margin-left: 2px;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
@@ -424,7 +449,24 @@
     margin-inline: 1px;
   }
 
+  /*
+   * 폰에서는 칩이 20px 까지 줄어 있었다 (KAN-112).
+   *
+   * WCAG 2.5.8 은 24x24 보다 작은 표적에 간격 예외를 준다 — 각 표적의 경계상자
+   * 중심에 지름 24px 원을 놓았을 때 그 원들이 서로를, 또 옆 표적을 침범하지
+   * 않아야 한다. 칩 사이 틈은 2px 뿐이라 중심 간격이 22px 이었고, 원끼리 2px
+   * 겹쳤다. 작은 데다 예외도 못 받는 상태였다.
+   *
+   * 그래서 높이를 24px 로 세워 예외가 아예 필요 없게 한다. 글자 크기와 안쪽
+   * 여백은 그대로다 — 칩은 flex + align-items:center 라 남는 세로를 글자가
+   * 가운데로 나눠 갖는다.
+   *
+   * 넓은 화면 칩은 22px 에 틈 2px 이라 중심 간격이 정확히 24px 이고, 원이
+   * 맞닿기만 해 예외를 통과한다. 통과하되 여유가 0 이라는 뜻이므로, 저 margin
+   * 1px 과 padding 2px 을 줄일 일이 생기면 여기도 같이 봐야 한다.
+   */
   .event {
+    min-height: 24px;
     padding: 1px var(--space-1);
     border-left-width: 2px;
   }
