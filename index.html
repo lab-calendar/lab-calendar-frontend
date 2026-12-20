@@ -57,17 +57,29 @@
     -->
     <script>
       (function () {
+        var saved = null
         try {
-          var saved = localStorage.getItem('lab-calendar.theme')
-          var dark =
-            saved === 'dark' ||
-            (saved !== 'light' &&
-              window.matchMedia('(prefers-color-scheme: dark)').matches)
-          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+          saved = localStorage.getItem('lab-calendar.theme')
         } catch (error) {
-          // 저장소를 막아 둔 브라우저. 테마 때문에 화면이 안 뜨면 안 된다.
-          document.documentElement.dataset.theme = 'light'
+          // 사생활 보호 창이나 저장소를 막아 둔 브라우저. 읽기만 해도 예외가 난다.
+          //
+          // 여기서 바로 'light' 로 못박았던 것을 고친다 (KAN-112). 저장된 값만 못 읽는
+          // 것이지 기기 설정은 그대로 읽을 수 있고, theme.ts 의 storedChoice 도 이때
+          // 'system' 으로 떨어져 기기 설정을 따른다. 둘이 어긋나 있어서 어두운 기기에서는
+          // 밝게 한 번 그린 뒤 앱이 어둡게 뒤집었다 — 이 스크립트가 막으려던 바로 그
+          // 번쩍임이다.
+          //
+          // saved 를 null 로 둔 채 아래로 내려보낸다. 고른 값이 없는 것과 같은 길로
+          // 흐르므로 기기 설정으로 풀린다.
         }
+        // matchMedia 가 없는 브라우저에서도 화면은 떠야 한다. theme.ts 의
+        // systemPrefersDark 가 같은 가드를 두고 있다.
+        var dark =
+          saved === 'dark' ||
+          (saved !== 'light' &&
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
       })()
     </script>
   </head>

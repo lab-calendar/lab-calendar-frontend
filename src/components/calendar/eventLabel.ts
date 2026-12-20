@@ -54,6 +54,25 @@ export function formatEventHoverText(event: CalendarEvent): string {
 }
 
 /**
+ * 접힌 일정을 여는 "+N" 고리의 문구 (KAN-112).
+ *
+ * 좁은 화면에서는 눈에 보이는 글자만 줄인다. 375px 에서 날짜 칸은 45px 인데
+ * "1개 더 보기" 는 69px 이라, FullCalendar 가 걸어 둔 overflow:hidden 에 29px 이
+ * 말줄임표도 없이 잘려 나갔다 — 화면에는 "1개 더" 까지만 남았다.
+ *
+ * 읽어 주는 이름은 어느 쪽에서도 줄이지 않는다. "+1" 만 들려서는 무엇이 하나
+ * 더 있다는 것인지 알 수 없다. 이 둘이 갈라지는 것이 이 함수의 전부이므로,
+ * 한쪽만 고치는 일이 없도록 함께 돌려준다.
+ */
+export function formatMoreLinkLabel(
+  hiddenCount: number,
+  narrow: boolean,
+): { text: string; accessibleName: string } {
+  const accessibleName = `${hiddenCount}개 더 보기`
+  return { text: narrow ? `+${hiddenCount}` : accessibleName, accessibleName }
+}
+
+/**
  * 서버가 저장해 둔 제목과 같은 규칙이다 (백엔드 PreparationEvent).
  *
  * 그 제목을 그대로 받아 쓰지 않는 이유 — 일정 응답의 `title`·`detail` 은 과제 행에서
