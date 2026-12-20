@@ -17,6 +17,18 @@
   flex-direction: column;
   gap: var(--space-1);
   width: min(20rem, calc(100% - var(--space-6)));
+
+  /*
+   * 빈틈으로는 클릭이 지나가게 한다 (KAN-111).
+   *
+   * 판을 깔지 않은 것은 위 주석대로 "가린 자리가 띠 높이만큼에 머물게" 하려는
+   * 것이었다. 보이는 것은 그렇게 됐는데 **클릭은 아니었다** — 컨테이너 사각형이
+   * 통째로 아래 달력의 클릭을 먹어, 띠 사이 투명한 틈도 죽은 자리였다.
+   * 1280px 에서 재 보니 320x129px 가 눌리는 것처럼 보이면서 안 눌렸다.
+   *
+   * 되받는 것은 실제로 보이는 것들뿐이다 — 띠와 닫기 버튼.
+   */
+  pointer-events: none;
   background: none;
   border: none;
 }
@@ -25,6 +37,12 @@
 .head {
   display: flex;
   justify-content: flex-end;
+}
+
+.close,
+.item {
+  /* 컨테이너가 흘려보낸 클릭을, 실제로 보이는 이 둘만 되받는다 (KAN-111) */
+  pointer-events: auto;
 }
 
 .close {
@@ -137,7 +155,18 @@
  */
 @media (max-width: 767px) {
   .notice {
-    top: var(--space-2);
+    /*
+     * 툴바 아래로 내려앉는다 (KAN-111).
+     *
+     * 아래에서 left/right 로 폭을 다 쓰는데, 그대로 두면 달력 툴바(이전·다음·
+     * 제목·오늘) 위에 그냥 얹힌다. 375px 에서 네 요소를 세 지점씩 찍어 보니
+     * **열두 지점 모두** 알림이 먹었다 — 폰에서는 알림을 닫기 전까지 달을 넘길
+     * 수 없었다. 넓은 화면에서는 알림이 오른쪽 320px 만 써서 안 겹친다.
+     *
+     * 값은 툴바가 차지하는 세로에서 나왔다: 페이지 위 여백 16px + 툴바 높이
+     * 30px. 글꼴이 조금 커져도 버티도록 40px(2.5rem)로 올려 잡았다.
+     */
+    top: calc(var(--space-4) + 2.5rem);
     right: var(--space-2);
     left: var(--space-2);
     width: auto;
